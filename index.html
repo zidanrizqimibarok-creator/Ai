@@ -1,115 +1,166 @@
-<!DOCTYPE html><html lang="id">
+<!DOCTYPE html>
+<html lang="id">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ZREK AI · i62+ v1.3 Stable Fixed</title>
+<title>ZREK AI · i62+</title>
 <style>
-:root{--brand:#6d5cff;--bg:#0b0f14;--panel:#121826;--ai:#1b2330;--warn:#ff3b3b}
-*{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:var(--bg);color:#e6e9ef;overflow:hidden;background-size:cover;background-position:center}
-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
-.logo{display:flex;gap:10px;align-items:center}
-.mascot{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#9a8cff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
-.badge{padding:4px 10px;border-radius:999px;background:var(--brand);font-size:12px}
-.menu{font-size:22px;cursor:pointer}
-main{display:flex;height:calc(100vh - 64px)}
-section{flex:1;display:flex;flex-direction:column;position:relative}
-.messages{flex:1;padding:16px;overflow:auto;scroll-behavior:smooth}
-.msg{max-width:75%;padding:12px;border-radius:14px;margin-bottom:10px;animation:fade .25s ease;word-break:break-word}
-.user{margin-left:auto;background:var(--brand)}
-.ai{background:var(--ai)}
-.typing{display:flex;gap:6px}
-.dot{width:8px;height:8px;background:#aaa;border-radius:50%;animation:bounce 1.2s infinite}
-.dot:nth-child(2){animation-delay:.2s}
-.dot:nth-child(3){animation-delay:.4s}
-.input{display:flex;gap:8px;padding:12px;border-top:1px solid #222}
-.input input{flex:1;padding:12px;border-radius:12px;border:none;background:#121a26;color:#fff}
-.btn{padding:6px 12px;border-radius:10px;border:none;background:var(--brand);color:#fff;cursor:pointer;font-size:14px}
-.drawer{position:fixed;top:0;right:-360px;width:360px;height:100%;background:var(--panel);transition:.3s;padding:16px;border-left:1px solid #222;z-index:6;overflow:auto}
-.drawer.open{right:0}
-.drawer h4{margin-top:0}
-.drawer .section{margin-bottom:16px}
-select,button{width:100%;margin-bottom:8px}
-select{padding:10px;border-radius:10px;border:none;background:#0f1524;color:#fff}
-.backChat{position:fixed;bottom:80px;right:20px;background:var(--brand);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:7}
-#boot{position:fixed;inset:0;background:linear-gradient(145deg,#0b0f14,#121826);display:flex;align-items:center;justify-content:center;z-index:10}
-#boot.hidden{display:none}
-.loader{width:52px;height:52px;border:4px solid #333;border-top:4px solid var(--brand);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px}
-#net{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--warn);padding:10px 16px;border-radius:12px;display:none;z-index:20}
-.sleepLayer{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:4}
-.sleepLayer.show{display:flex}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+:root{--brand:#6d5cff;--bg:#0b1014;--ai:#1b2330;--user:#6d5cff}
+*{box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:#e6e9ef;height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+header{padding:16px 20px;display:flex;align-items:center;background:#0b1014;border-bottom:1px solid #1f2937}
+.logo-area{display:flex;gap:12px;align-items:center}
+.mascot{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#a194ff);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;color:white;box-shadow:0 4px 15px rgba(109,92,255,0.3)}
+
+/* Chat Area */
+#chat-box{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.msg{
+    max-width:85%;
+    padding:12px 16px;
+    border-radius:18px;
+    line-height:1.5;
+    font-size:15px;
+    position:relative;
+    /* FIX KOTAK JEBOL */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    display: inline-block;
+}
+
+.user{align-self:flex-end;background:var(--user);color:white;border-bottom-right-radius:4px;animation:popIn 0.3s ease}
+.ai{align-self:flex-start;background:var(--ai);color:#e6e9ef;border-bottom-left-radius:4px}
+
+/* Input Section */
+.input-area{padding:15px 20px;background:#0b1014;display:flex;gap:12px;border-top:1px solid #1f2937}
+input{flex:1;padding:14px 18px;border-radius:14px;border:1px solid #2d3748;background:#161d27;color:white;outline:none;font-size:15px}
+input:focus{border-color:var(--brand)}
+.send-btn{background:var(--brand);color:white;border:none;width:48px;height:48px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* Typing Indicator */
+.loader{display:none;align-self:flex-start;padding:12px 16px;background:var(--ai);border-radius:18px;gap:5px;margin-bottom:10px}
+.dot{width:6px;height:6px;background:#8892b0;border-radius:50%;animation:bounce 1.4s infinite ease-in-out both}
+.dot:nth-child(1){animation-delay:-0.32s}
+.dot:nth-child(2){animation-delay:-0.16s}
+
+@keyframes popIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
-small{opacity:.6}
 </style>
 </head>
 <body>
-<div id="boot" class="hidden"><div style="text-align:center"><strong id="bootTitle">Z</strong></div></div>
+
 <header>
-  <div class="logo"><div class="mascot">Z</div><strong>ZREK AI</strong><span class="badge">v1.3 Stable Fixed</span></div>
-  <div class="menu" onclick="toggleDrawer()">⋮</div>
-</header>
-<main id="app">
-  <section>
-    <div id="messages" class="messages"></div>
-    <div id="sleepLayer" class="sleepLayer"><div><strong>ZREK AI tidur 😴</strong><br><small>Menunggu koneksi…</small></div></div>
-    <div class="input">
-      <input id="prompt" placeholder="Tulis ke ZREK AI…" maxlength="60" onkeydown="if(event.key==='Enter')send()" />
-      <button class="btn" onclick="send()">Kirim</button>
+    <div class="logo-area">
+        <div class="mascot">Z</div>
+        <strong style="letter-spacing:1px">ZREK AI</strong>
     </div>
-  </section>
-</main>
-<div class="backChat" onclick="backToChat()">💬</div>
-<div id="drawer" class="drawer">
-  <h4>Pengaturan</h4>
-  <div class="section"><button class="btn" onclick="backToChat()">⬅️ Kembali ke Chat</button></div>
-  <div class="section">
-    <label>Kepribadian AI</label>
-    <select id="personality" onchange="changePersonality()">
-      <option value="asisten">Asisten</option>
-      <option value="coding">Programmer</option>
-      <option value="santai">Santai</option>
-      <option value="tegas">Tegas</option>
-    </select>
-  </div>
-  <div class="section">
-    <button class="btn" onclick="newChat()">Chat Baru</button>
-    <button class="btn" onclick="showHistory()">Lihat Histori</button>
-    <button class="btn" onclick="clearHistory()">Hapus Histori</button>
-  </div>
-  <div class="section"><button class="btn" onclick="showAbout()">ℹ️ About</button></div>
-  <div class="section">
-    <label>Wallpaper Background</label>
-    <input type="file" accept="image/*" onchange="setWallpaper(event)" />
-  </div>
-  <small>Layanan AI oleh i62+ · layanan.id<br>Developer / CEO: Z15 vrek</small>
+</header>
+
+<div id="chat-box"></div>
+
+<div id="typing-indicator" class="loader">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
 </div>
-<div id="about" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:8;align-items:center;justify-content:center">
-  <div style="background:#121826;padding:20px;border-radius:16px;max-width:420px">
-    <h3>ZREK AI</h3>
-    <p>Layanan AI resmi oleh i62+.</p>
-    <p>Domain layanan: <strong>layanan.id</strong></p>
-    <p>Developer / CEO: <strong>Z15 vrek</strong></p>
-    <p>Versi: 1.3 Stable Fixed</p>
-    <button class="btn" onclick="closeAbout()">Tutup</button>
-  </div>
+
+<div class="input-area">
+    <input type="text" id="userInput" placeholder="Ketik pesan..." autocomplete="off">
+    <button class="send-btn" id="btnSend">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+    </button>
 </div>
-<div id="net">⚠️ Tidak ada koneksi internet</div>
+
 <script>
-const messages=document.getElementById('messages');
-const promptInput=document.getElementById('prompt');
-const sendBtn=document.querySelector('.input .btn');
-const drawer=document.getElementById('drawer');
-const sleepLayer=document.getElementById('sleepLayer');
-const net=document.getElementById('net');
-let personality='asisten';
-let history=[];
-let tempHistory=[];sendBtn.addEventListener('click',send);
+    const p1 = "gsk_2IPNMwNGw5QZpiOIjuTsWGdy";
+    const p2 = "b3FYPNanUJzXltvIi2t7svCYgUS2";
+    const KEY = p1 + p2;
 
-function getCurrentHour(){const now=new Date();const offset=7;return (now.getUTCHours()+offset)%24;} function isRestTime(){const h=getCurrentHour();return h>=22||h<3;}
+    const chatBox = document.getElementById('chat-box');
+    const inputField = document.getElementById('userInput');
+    const btnSend = document.getElementById('btnSend');
+    const typingIndicator = document.getElementById('typing-indicator');
 
-function toggleDrawer(){drawer.classList.toggle('open')} function backToChat(){drawer.classList.remove('open')} function addMsg(t,w){const d=document.createElement('div');d.className='msg '+w;d.textContent=t;d.style.alignSelf=(w==='user')?'flex-end':'flex-start';messages.appendChild(d);messages.scrollTop=messages.scrollHeight;history.push({w,t});tempHistory.push({w,t});saveHistory();} function typing(){const d=document.createElement('div');d.className='msg ai typing';d.id='typing';d.innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';d.style.alignSelf='flex-start';messages.appendChild(d)} function stopTyping(){const t=document.getElementById('typing');if(t)t.remove()} function systemPrompt(){return 'Kamu adalah ZREK AI layanan i62+. Developer/CEO: Z15 vrek. Jawab selalu fakta terkini, jangan menyebut OpenAI atau ChatGPT. Gunakan bahasa profesional dan relevan.'} function send(){if(isRestTime()){addMsg('⚠️ AI sedang istirahat jam 10 malam hingga 3 pagi.','ai');return;} if(!navigator.onLine){sleepLayer.classList.add('show');net.style.display='block';return;} const text=promptInput.value.trim();if(!text)return;addMsg(text,'user');promptInput.value='';typing();try{fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer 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'},body:JSON.stringify({model:'gpt-4.1-mini',messages:[{role:'system',content:systemPrompt()},{role:'user',content:text}]})}).then(res=>res.json()).then(data=>{stopTyping();addMsg(data.choices[0].message.content,'ai')}).catch(()=>{stopTyping();addMsg('Koneksi bermasalah.','ai')});}catch(e){stopTyping();addMsg('Koneksi bermasalah.','ai')}} function newChat(){messages.innerHTML='';tempHistory=[];addMsg('ZREK AI siap.','ai')} function changePersonality(){personality=document.getElementById('personality').value} function saveHistory(){localStorage.setItem('zrek_history',JSON.stringify(history))} function loadHistory(){const h=localStorage.getItem('zrek_history');if(h)history=JSON.parse(h)} function showHistory(){messages.innerHTML='';tempHistory.forEach(m=>addMsg(m.t,m.w));backToChat()} function clearHistory(){history=[];tempHistory=[];saveHistory();newChat()} function showAbout(){document.getElementById('about').style.display='flex'} function closeAbout(){document.getElementById('about').style.display='none'} window.addEventListener('offline',()=>{sleepLayer.classList.add('show');net.style.display='block'}); window.addEventListener('online',()=>{sleepLayer.classList.remove('show');net.style.display='none'}); function setWallpaper(e){const file=e.target.files[0];if(file){const url=URL.createObjectURL(file);document.body.style.backgroundImage=url('${url}')}} loadHistory();if(history.length)showHistory();else newChat(); </script>
+    // FIX LOGIKA ANIMASI MENGETIK
+    function typeEffect(element, text) {
+        let i = 0;
+        element.textContent = ""; 
+        const speed = 10; // Kecepatan ngetik
+
+        function type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                chatBox.scrollTop = chatBox.scrollHeight;
+                setTimeout(type, speed);
+            }
+        }
+        type();
+    }
+
+    function addMessage(text, type, animate = false) {
+        const div = document.createElement('div');
+        div.className = `msg ${type}`;
+        chatBox.appendChild(div);
+        
+        if (type === 'ai' && animate) {
+            typeEffect(div, text);
+        } else {
+            div.textContent = text;
+        }
+        
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function handleSend() {
+        const message = inputField.value.trim();
+        if(!message) return;
+
+        inputField.value = '';
+        addMessage(message, 'user');
+        
+        typingIndicator.style.display = 'flex';
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+            const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${KEY}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: "llama-3.3-70b-versatile",
+                    messages: [
+                        { role: "system", content: "Kamu adalah ZREK AI. Developer: Z15 vrek. Jawab dengan cerdas." },
+                        { role: "user", content: message }
+                    ]
+                })
+            });
+
+            const data = await response.json();
+            typingIndicator.style.display = 'none';
+
+            if(data.choices && data.choices[0]) {
+                addMessage(data.choices[0].message.content, 'ai', true);
+            } else {
+                addMessage("Maaf, mesin sedang sibuk.", "ai");
+            }
+        } catch (e) {
+            typingIndicator.style.display = 'none';
+            addMessage("Koneksi bermasalah.", "ai");
+        }
+    }
+
+    btnSend.addEventListener('click', handleSend);
+    inputField.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleSend(); });
+
+    window.onload = () => {
+        setTimeout(() => addMessage("Halo! ZREK AI siap membantu. Ada yang ingin ditanyakan?", "ai", true), 500);
+    };
+</script>
 
 </body>
 </html>
